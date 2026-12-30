@@ -9,7 +9,9 @@
     "start": "vite preview",
     "lint": "eslint .",
     "images:webp": "bun scripts/convert-images-to-webp.ts",
-    "latex:render": "bash scripts/render-latex-standalones.sh"
+    "latex:render": "bash scripts/render-latex-standalones.sh",
+    "post:new": "bun scripts/new-post.ts",
+    "posts:check": "bun scripts/check-posts.ts"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.172.1",
