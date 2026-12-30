@@ -1,15 +1,13 @@
-import Link from "next/link";
-import { compareDesc, format, parseISO } from "date-fns";
-import { allPosts } from "content-collections";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { posts } from "blog-catalog";
+import { format, parseISO } from "date-fns";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
-export default function PostsPage() {
-  const posts = allPosts.sort((a, b) =>
-    compareDesc(new Date(a.date), new Date(b.date))
-  );
+export const Route = createFileRoute("/posts/")({ component: PostsPage });
 
+function PostsPage() {
   if (posts.length === 0) {
     return (
       <Card>
@@ -29,8 +27,8 @@ export default function PostsPage() {
       <div>
         <Separator className="bg-ink" />
         {posts.map((post) => (
-          <article key={post._meta.path} className="py-6">
-            <Link href={post.url} className="group block">
+          <article key={post.slug} className="py-6">
+            <Link to="/posts/$slug" params={{ slug: post.slug }} className="group block">
               <div className="flex flex-wrap gap-2 mb-2">
                 {post.tags.slice(0, 3).map((tag) => (
                   <Badge
@@ -44,7 +42,7 @@ export default function PostsPage() {
               </div>
 
               <h2 className="font-serif text-xl lg:text-2xl font-bold tracking-tight mb-2 group-hover:text-editorial-red transition-colors">
-                {post.title}
+                {post.draft ? `Draft · ${post.title}` : post.title}
               </h2>
 
               <p className="font-body text-sm text-neutral-600 leading-relaxed mb-3">

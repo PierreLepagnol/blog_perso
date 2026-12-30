@@ -1,5 +1,26 @@
-import nextConfig from "eslint-config-next/core-web-vitals";
+import js from "@eslint/js";
+import hooks from "eslint-plugin-react-hooks";
+import ts from "typescript-eslint";
 
-const eslintConfig = [...nextConfig];
-
-export default eslintConfig;
+export default ts.config(
+  {
+    ignores: [
+      "dist/**",
+      "out/**",
+      ".*/**",
+      "src/generated/**",
+      "src/routeTree.gen.ts",
+      "next-env.d.ts",
+      "public/**",
+    ],
+  },
+  {
+    files: ["**/*.ts", "**/*.tsx"],
+    extends: [js.configs.recommended, ...ts.configs.recommended],
+    plugins: { "react-hooks": hooks },
+    rules: {
+      "react-hooks/rules-of-hooks": "error",
+      "react-hooks/exhaustive-deps": "warn",
+    },
+  },
+);

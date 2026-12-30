@@ -1,6 +1,4 @@
 import * as React from "react";
-import Image from "next/image";
-import { MDXContent } from "@content-collections/mdx/react";
 
 import { cn } from "@/lib/utils";
 import { Callout } from "@/components/callout";
@@ -13,9 +11,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-type Props = { className?: string; [key: string]: any };
+type Props = { className?: string; children?: React.ReactNode; [key: string]: unknown };
 
-const components = {
+export const components = {
   CodeHead,
   h1: ({ className, ...props }: Props) => (
     <h1 className={cn("mt-3 scroll-m-20 text-balance text-4xl font-extrabold tracking-tight", className)} {...props} />
@@ -73,7 +71,6 @@ const components = {
   ),
   img: ({ className, alt, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => (
     <figure className="my-10">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className={cn("w-full rounded-sm", className)} alt={alt} {...props} />
       {alt ? (
         <figcaption className="mt-3 text-center font-sans text-xs uppercase tracking-[0.16em] text-neutral-500">
@@ -122,19 +119,7 @@ const components = {
       />
     );
   },
-  Image,
+  Image: "img",
   Callout,
   Card: MdxCard,
 };
-
-interface MdxProps {
-  code: string;
-}
-
-export function Mdx({ code }: MdxProps) {
-  return (
-    <div className="mdx">
-      <MDXContent code={code} components={components} />
-    </div>
-  );
-}

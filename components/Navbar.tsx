@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -21,7 +20,7 @@ const NavBar = () => {
         {links.map(({ href, label }) => (
           <NavigationMenuItem key={href}>
             <NavigationMenuLink asChild className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              <Link href={href}>{label}</Link>
+              <a href={href}>{label}</a>
             </NavigationMenuLink>
           </NavigationMenuItem>
         ))}

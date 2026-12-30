@@ -44,3 +44,8 @@ pnpm-*.yaml
 # image optimizer output
 public/next-image-export-optimizer-hashes.json
 public/**/nextImageExportOptimizer/
+
+/dist/
+/.tanstack/
+/src/generated/
+/src/routeTree.gen.ts

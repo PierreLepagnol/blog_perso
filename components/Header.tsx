@@ -1,19 +1,17 @@
-import ExportedImage from "next-image-export-optimizer";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 
 export function Header() {
   return (
     <header className="overflow-hidden border-b border-border py-4">
       <div className="min-w-0 text-center">
-        <Link href="/" className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 sm:gap-3">
-          <ExportedImage
+        <Link to="/" className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 sm:gap-3">
+          <img
             width={25}
             height={200}
             src="/LogoPierre.webp"
             alt="Logo"
             className="h-auto w-4 shrink-0 md:w-5 lg:w-6"
             sizes="(max-width: 767px) 16px, (max-width: 1023px) 20px, 24px"
-            unoptimized
           />
           <span className="text-balance break-words font-serif text-2xl font-extrabold tracking-wide sm:text-4xl">
             Pierre Lepagnol, PhD

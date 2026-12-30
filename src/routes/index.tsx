@@ -1,7 +1,6 @@
-import { allPosts, allProjects } from "content-collections";
-import { compareDesc, format, parseISO } from "date-fns";
-import ExportedImage from "next-image-export-optimizer";
-import Link from "next/link";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { posts, projects } from "blog-catalog";
+import { format, parseISO } from "date-fns";
 import type { ComponentType, ReactNode } from "react";
 import { FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import { AtSignIcon, ArrowRightIcon, DownloadIcon } from "lucide-react";
@@ -62,10 +61,6 @@ const ProfileLink = ({ url, label, Icon }: ProfileLinkProps) => (
 );
 
 const Home = () => {
-  const posts = [...allPosts].sort((a, b) =>
-    compareDesc(new Date(a.date), new Date(b.date)),
-  );
-
   const profiles = [
     {
       url: "https://github.com/PierreLepagnol",
@@ -84,7 +79,6 @@ const Home = () => {
     },
   ];
 
-  const projects = allProjects[0]?.projects ?? [];
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 lg:gap-14 items-start">
@@ -95,13 +89,12 @@ const Home = () => {
               id="profile-photo"
               className="md:row-span-3 bg-muted/50 p-0"
             >
-              <ExportedImage
+              <img
                 width={1024}
                 height={1024}
-                src="PierreLepagnol.webp"
+                src="/PierreLepagnol.webp"
                 alt="Pierre Lepagnol"
                 loading="eager"
-                priority
                 className="h-full min-h-[280px] w-full object-cover grayscale"
               />
             </Card>
@@ -141,20 +134,20 @@ const Home = () => {
                 <div className="flex flex-col gap-3 text-sm text-neutral-700">
                   <div className="flex items-center justify-between gap-3">
                     <p className="mb-0">PhD, LISN / Paris-Saclay University</p>
-                    <ExportedImage
+                    <img
                       width={72}
                       height={24}
-                      src="logoLISN.svg"
+                      src="/logoLISN.svg"
                       alt="LISN logo"
                       className="h-5 w-auto shrink-0"
                     />
                   </div>
                   <div className="flex items-center justify-between gap-3">
                     <p className="mb-0">AI Scientist, SCIAM</p>
-                    <ExportedImage
+                    <img
                       width={72}
                       height={24}
-                      src="logoSciam.webp"
+                      src="/logoSciam.webp"
                       alt="SCIAM logo"
                       className="h-5 w-auto shrink-0"
                     />
@@ -235,7 +228,7 @@ const Home = () => {
             <div>
               <Separator />
               {posts.map((post) => (
-                <article key={post._meta.path} className="py-4">
+                <article key={post.slug} className="py-4">
                   <div className="font-sans text-xs uppercase tracking-[0.15em] text-neutral-500 mb-2">
                     <time dateTime={post.date}>
                       {format(parseISO(post.date), "LLLL d, yyyy")}
@@ -245,10 +238,10 @@ const Home = () => {
                   </div>
                   <h3 className="font-serif text-xl font-bold tracking-tight mb-2">
                     <Link
-                      href={post.url}
+                      to="/posts/$slug" params={{ slug: post.slug }}
                       className="hover:text-editorial-red transition-colors"
                     >
-                      {post.title}
+                      {post.draft ? `Draft · ${post.title}` : post.title}
                     </Link>
                   </h3>
                   <p className="text-sm text-neutral-600 leading-relaxed mb-0">
@@ -263,7 +256,7 @@ const Home = () => {
           {posts.length > 0 && (
             <div className="mt-5">
               <Button asChild variant="outline" className="font-sans text-xs uppercase tracking-[0.15em]">
-                <Link href="/posts" className="no-underline hover:no-underline">
+                <Link to="/posts" className="no-underline hover:no-underline">
                   Voir tous les articles
                   <ArrowRightIcon data-icon="inline-end" />
                 </Link>
@@ -277,4 +270,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export const Route = createFileRoute("/")({ component: Home });

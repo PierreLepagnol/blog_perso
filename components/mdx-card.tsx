@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -21,9 +20,9 @@ export function MdxCard({ href, className, children, disabled, ...props }: CardP
         {children}
       </CardContent>
       {href && (
-        <Link href={disabled ? "#" : href} className="absolute inset-0">
+        <a href={disabled ? "#" : href} className="absolute inset-0">
           <span className="sr-only">View</span>
-        </Link>
+        </a>
       )}
     </Card>
   );
