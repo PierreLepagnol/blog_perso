@@ -9,10 +9,6 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
-
 # production
 /build
 
@@ -33,18 +29,14 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
-
-# content-collections
-.content-collections
 
 .env
 pnpm-*.yaml
 
-# image optimizer output
-public/next-image-export-optimizer-hashes.json
-public/**/nextImageExportOptimizer/
+# Generated figures
+/drafts/**/rendered/
 
+# TanStack Start and Vite
 /dist/
 /.tanstack/
 /src/generated/

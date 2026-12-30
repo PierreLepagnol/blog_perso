@@ -6,11 +6,9 @@ export default ts.config(
   {
     ignores: [
       "dist/**",
-      "out/**",
       ".*/**",
       "src/generated/**",
       "src/routeTree.gen.ts",
-      "next-env.d.ts",
       "public/**",
     ],
   },
