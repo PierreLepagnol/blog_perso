@@ -5,31 +5,62 @@ import { cn } from "@/lib/utils";
 
 type TocEntry = { id: string; text: string; level: 2 | 3 };
 
-export function TableOfContents({ items }: { items: TocEntry[] }) {
-  const [activeId, setActiveId] = React.useState<string | null>(null);
+// Both responsive menus share one observer. React owns the links, while
+// the observer owns only aria-current so scrolling needs no React updates.
+export function useActiveHeading(items: TocEntry[]) {
+  const container = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
-    if (items.length === 0) return;
-    const headings = items
-      .map((it) => document.getElementById(it.id))
-      .filter((el): el is HTMLElement => el !== null);
+    const root = container.current;
+    if (!root || !items.length) return;
 
+    const links = new Map<string, HTMLAnchorElement[]>();
+    for (const link of root.querySelectorAll<HTMLAnchorElement>(
+      "[data-toc] a",
+    )) {
+      const id = link.getAttribute("href")!.slice(1);
+      const group = links.get(id) ?? [];
+      group.push(link);
+      links.set(id, group);
+    }
+
+    let active: HTMLAnchorElement[] | undefined;
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id);
+        let first: IntersectionObserverEntry | undefined;
+        for (const entry of entries) {
+          if (
+            entry.isIntersecting &&
+            (!first ||
+              entry.boundingClientRect.top < first.boundingClientRect.top)
+          ) {
+            first = entry;
+          }
         }
+        if (!first) return;
+        const next = links.get(first.target.id);
+        if (next === active) return;
+        active?.forEach((link) => link.removeAttribute("aria-current"));
+        next?.forEach((link) => link.setAttribute("aria-current", "location"));
+        active = next;
       },
       { rootMargin: "-80px 0px -70% 0px", threshold: 0 },
     );
 
-    headings.forEach((h) => observer.observe(h));
-    return () => observer.disconnect();
+    for (const { id } of items) {
+      const heading = document.getElementById(id);
+      if (heading) observer.observe(heading);
+    }
+    return () => {
+      observer.disconnect();
+      active?.forEach((link) => link.removeAttribute("aria-current"));
+    };
   }, [items]);
 
+  return container;
+}
+
+export function TableOfContents({ items }: { items: TocEntry[] }) {
   if (items.length === 0) return null;
 
   let h2Index = 0;
@@ -39,13 +70,12 @@ export function TableOfContents({ items }: { items: TocEntry[] }) {
   });
 
   return (
-    <nav aria-label="Table of contents" className="font-sans">
+    <nav data-toc aria-label="Table of contents" className="font-sans">
       <p className="mb-4 font-sans text-[0.62rem] font-bold uppercase tracking-[0.24em] text-editorial-red">
         Au sommaire
       </p>
       <ol className="border-l-2 border-editorial-red pl-5">
         {numbered.map((it, i) => {
-          const isActive = activeId === it.id;
           if (it.level === 2) {
             return (
               <li
@@ -60,10 +90,7 @@ export function TableOfContents({ items }: { items: TocEntry[] }) {
                 </span>
                 <a
                   href={`#${it.id}`}
-                  className={cn(
-                    "text-[0.72rem] uppercase tracking-[0.14em] transition-colors hover:text-editorial-red",
-                    isActive ? "text-editorial-red" : "text-neutral-700",
-                  )}
+                  className="text-[0.72rem] uppercase tracking-[0.14em] transition-colors hover:text-editorial-red text-neutral-700 aria-[current=location]:text-editorial-red"
                 >
                   {it.text}
                 </a>
@@ -74,10 +101,7 @@ export function TableOfContents({ items }: { items: TocEntry[] }) {
             <li key={it.id} className="pl-[1.7rem]">
               <a
                 href={`#${it.id}`}
-                className={cn(
-                  "relative block py-1 pl-4 text-[0.64rem] uppercase tracking-[0.16em] transition-colors hover:text-editorial-red before:absolute before:left-0 before:top-[0.7rem] before:h-px before:w-2 before:bg-neutral-400",
-                  isActive ? "text-editorial-red" : "text-neutral-500",
-                )}
+                className="relative block py-1 pl-4 text-[0.64rem] uppercase tracking-[0.16em] transition-colors hover:text-editorial-red before:absolute before:left-0 before:top-[0.7rem] before:h-px before:w-2 before:bg-neutral-400 text-neutral-500 aria-[current=location]:text-editorial-red"
               >
                 {it.text}
               </a>

@@ -7,7 +7,10 @@ import {
 } from "@tanstack/react-router";
 import { posts, articles } from "blog-catalog";
 import { components } from "@/components/mdx_components";
-import { TableOfContents } from "@/components/TableOfContents";
+import {
+  TableOfContents,
+  useActiveHeading,
+} from "@/components/TableOfContents";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -43,9 +46,13 @@ function Page() {
   const post = Route.useLoaderData();
   const Body = bodies.get(post.slug)!;
   const toc = post.toc;
+  const container = useActiveHeading(toc);
 
   return (
-    <div className="mx-auto w-full min-w-0 max-w-[1280px] px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14">
+    <div
+      ref={container}
+      className="mx-auto w-full min-w-0 max-w-[1280px] px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14"
+    >
       <article className="min-w-0 lg:max-w-[860px] lg:justify-self-end">
         <Button
           asChild
