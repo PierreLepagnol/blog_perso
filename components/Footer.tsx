@@ -1,3 +1,4 @@
+import { ClientOnly } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
@@ -7,7 +8,7 @@ export function Footer() {
       <Separator className="mb-4" />
       <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
         <span className="font-sans text-xs text-muted-foreground">
-          &copy; {new Date().getFullYear()} Pierre Lepagnol
+          &copy; <ClientOnly>{new Date().getFullYear()}</ClientOnly> Pierre Lepagnol
         </span>
         <div className="flex gap-2 font-sans text-xs text-muted-foreground">
           <Button asChild variant="link" size="sm" className="h-auto px-0 text-muted-foreground">

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { posts, projects } from "blog-catalog";
 import { ArticleList } from "@/components/ArticleList";
-import type { ComponentType } from "react";
+import { type ComponentType, useEffect, useState } from "react";
 import { FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import { ArrowRightIcon, DownloadIcon } from "lucide-react";
 
@@ -36,7 +36,23 @@ const ProfileLink = ({ url, label, Icon }: ProfileLinkProps) => (
   </Tooltip>
 );
 
+const hooraStart = Date.parse("2027-01-04T00:00:00+01:00");
+
 const Home = () => {
+  const [hasStarted, setHasStarted] = useState<boolean>(Route.useLoaderData().started);
+
+  // The static homepage may have been built before the start date.
+  useEffect(() => {
+    if (hasStarted) return;
+    const remaining = hooraStart - Date.now();
+    if (remaining <= 0) {
+      setHasStarted(true);
+      return;
+    }
+    const timer = window.setTimeout(() => setHasStarted(true), remaining);
+    return () => window.clearTimeout(timer);
+  }, [hasStarted]);
+
   const profiles = [
     {
       url: "https://github.com/PierreLepagnol",
@@ -79,14 +95,15 @@ const Home = () => {
             className="mb-5 aspect-square w-36 rounded-sm object-cover sm:w-full"
           />
           <p className="leading-7">
-            Freshly graduated PhD at LISN/Paris-Saclay University while
-            being AI Scientist consultant at SCIAM. My research sits at the
-            intersection of machine learning and natural language
-            processing.
+            {hasStarted
+              ? "I’m an AI Engineer at Hoora Games."
+              : "I’m joining Hoora Games as an AI Engineer in January 2027."}{" "}
+            I earned my PhD in Computer Science from Université Paris-Saclay on
+            March 10, 2026. My research at LISN focused on small language models.
           </p>
           <p className="leading-7">
-            I write about practical NLP, experimentation methods, and
-            lessons learned from research to production work.
+            I write about practical NLP, AI engineering, and the lessons I’ve
+            learned from taking research into production.
           </p>
           <Button asChild variant="outline" className="w-fit font-sans text-sm">
             <a
@@ -102,26 +119,36 @@ const Home = () => {
 
         <div>
           <section id="current-roles" className="mb-7">
-            <h2 className="mb-4 text-2xl">Current Roles</h2>
+            <h2 className="mb-4 text-2xl">Experience &amp; Education</h2>
             <div className="flex flex-col gap-3 font-sans text-sm text-neutral-700">
               <div className="flex items-center justify-between gap-3">
-                <p className="mb-0">PhD, LISN / Paris-Saclay University</p>
+                <p className="mb-0">
+                  <strong>AI Engineer</strong> — Hoora Games
+                  <span className="block text-neutral-600">
+                    {hasStarted ? "Since" : "Starting"} January 4, 2027
+                  </span>
+                </p>
+                <img
+                  width={40}
+                  height={40}
+                  src="/logoHoora.png"
+                  alt=""
+                  className="shrink-0 rounded-lg"
+                />
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <p className="mb-0">
+                  <strong>PhD in Computer Science</strong> — LISN / Université Paris-Saclay
+                  <span className="block text-neutral-600">
+                    Graduated March 10, 2026
+                  </span>
+                </p>
                 <img
                   width={72}
                   height={24}
                   src="/logoLISN.svg"
-                  alt="LISN logo"
+                  alt=""
                   className="h-5 w-auto shrink-0"
-                />
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <p className="mb-0">AI Scientist, SCIAM</p>
-                <img
-                  width={72}
-                  height={24}
-                  src="/logoSciam.webp"
-                  alt="SCIAM logo"
-                  className="h-10 w-auto shrink-0 invert"
                 />
               </div>
             </div>
@@ -171,4 +198,7 @@ const Home = () => {
   );
 };
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({
+  loader: () => ({ started: Date.now() >= hooraStart }),
+  component: Home,
+});

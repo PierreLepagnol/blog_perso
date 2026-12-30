@@ -17,12 +17,12 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Pierre LEPAGNOL - PhD Student & Data Scientist" },
+      { title: "Pierre Lepagnol — AI Engineer & PhD in Computer Science" },
       { name: "author", content: "Pierre Lepagnol" },
       {
         name: "description",
         content:
-          "PhD Student in Computer Science at LISN/Paris-Saclay University and Data Scientist Consultant at SCIAM.",
+          "Pierre Lepagnol holds a PhD in Computer Science from Université Paris-Saclay and writes about practical NLP, AI engineering, and small language models.",
       },
     ],
   }),
