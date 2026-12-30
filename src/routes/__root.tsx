@@ -17,7 +17,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Pierre Lepagnol — AI Engineer & PhD in Computer Science" },
+      { title: "Pierre Lepagnol - AI Engineer & PhD in Computer Science" },
       { name: "author", content: "Pierre Lepagnol" },
       {
         name: "description",

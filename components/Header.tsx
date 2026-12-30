@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router";
 
 export function Header() {
   return (
-    <header className="overflow-hidden border-b border-border py-4">
+    <header className="overflow-hidden border-b border-border py-3">
       <div className="min-w-0 text-center">
-        <Link to="/" className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 sm:gap-3">
+        <Link to="/" className="flex max-w-full flex-wrap items-center justify-center gap-2 sm:gap-3">
           <img
             width={25}
             height={200}
@@ -17,7 +17,7 @@ export function Header() {
             Pierre Lepagnol, PhD
           </span>
         </Link>
-        <p className="mx-auto mt-3 max-w-full text-balance break-words font-sans text-[0.68rem] uppercase tracking-[0.16em] text-muted-foreground sm:text-xs sm:tracking-[0.2em]">
+        <p className="mx-auto mt-1 mb-0 max-w-full text-balance break-words font-sans text-[0.68rem] uppercase tracking-[0.16em] text-muted-foreground sm:text-xs sm:tracking-[0.2em]">
           Notes on NLP, ML and applied data science
         </p>
       </div>

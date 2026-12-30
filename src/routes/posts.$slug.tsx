@@ -57,7 +57,7 @@ function Page() {
         <Button
           asChild
           variant="ghost"
-          className="mb-5 font-sans text-sm text-muted-foreground"
+          className="mb-3 font-sans text-sm text-muted-foreground"
         >
           <Link to="/posts" className="no-underline hover:no-underline">
             <ArrowLeftIcon data-icon="inline-start" />
@@ -65,13 +65,13 @@ function Page() {
           </Link>
         </Button>
 
-        <header className="pb-6">
+        <header className="pb-4">
           {post.draft && <strong>Draft preview</strong>}
-          <h1 className="mb-5 text-balance font-serif text-4xl font-extrabold leading-[1.16] break-words tracking-tight sm:text-5xl">
+          <h1 className="mb-3 text-balance font-serif text-4xl font-extrabold leading-[1.16] break-words tracking-tight sm:text-5xl">
             {post.title}
           </h1>
 
-          <p className="mb-5 max-w-2xl text-pretty break-words text-lg leading-8 text-neutral-600">
+          <p className="mb-3 max-w-2xl text-pretty break-words text-lg leading-7 text-neutral-600">
             {post.excerpt}
           </p>
 
@@ -83,11 +83,11 @@ function Page() {
             <span>{post.readTime} min read</span>
           </div>
         </header>
-        <Separator className="mb-8" />
+        <Separator className="mb-5" />
 
         {toc.length > 0 ? (
           <details
-            className="mb-7 lg:hidden"
+            className="mb-4 lg:hidden"
           >
             <summary className="cursor-pointer font-sans text-sm font-semibold text-editorial-red">
               Au sommaire
@@ -102,8 +102,8 @@ function Page() {
           <Body components={components} />
         </div>
 
-        <div className="mt-16 pt-7">
-          <Separator className="-mt-7 mb-7" />
+        <div className="mt-10 pt-5">
+          <Separator className="-mt-5 mb-5" />
           <Button
             asChild
             variant="link"

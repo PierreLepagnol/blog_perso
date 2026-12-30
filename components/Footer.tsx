@@ -4,7 +4,7 @@ import { Separator } from "@/components/ui/separator";
 
 export function Footer() {
   return (
-    <footer className="mt-16 py-4">
+    <footer className="mt-6 pb-4">
       <Separator className="mb-4" />
       <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
         <span className="font-sans text-xs text-muted-foreground">

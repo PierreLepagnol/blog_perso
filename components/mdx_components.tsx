@@ -19,19 +19,19 @@ export const components = {
     <h1 className={cn("mt-3 scroll-m-20 text-balance text-4xl font-extrabold tracking-tight", className)} {...props} />
   ),
   h2: ({ className, ...props }: Props) => (
-    <h2 className={cn("mt-14 scroll-m-20 text-balance border-b border-neutral-200 pb-3 text-2xl sm:text-3xl font-bold tracking-tight first:mt-0", className)} {...props} />
+    <h2 className={cn("mt-9 scroll-m-20 text-balance border-b border-neutral-200 pb-3 text-2xl sm:text-3xl font-bold tracking-tight first:mt-0", className)} {...props} />
   ),
   h3: ({ className, ...props }: Props) => (
-    <h3 className={cn("mt-10 scroll-m-20 text-balance text-xl sm:text-2xl font-semibold tracking-tight", className)} {...props} />
+    <h3 className={cn("mt-7 scroll-m-20 text-balance text-xl sm:text-2xl font-semibold tracking-tight", className)} {...props} />
   ),
   h4: ({ className, ...props }: Props) => (
-    <h4 className={cn("mt-8 scroll-m-20 text-xl font-semibold tracking-tight", className)} {...props} />
+    <h4 className={cn("mt-6 scroll-m-20 text-xl font-semibold tracking-tight", className)} {...props} />
   ),
   h5: ({ className, ...props }: Props) => (
-    <h5 className={cn("mt-8 scroll-m-20 font-sans text-sm font-semibold uppercase tracking-[0.16em] text-neutral-600", className)} {...props} />
+    <h5 className={cn("mt-6 scroll-m-20 font-sans text-sm font-semibold uppercase tracking-[0.16em] text-neutral-600", className)} {...props} />
   ),
   h6: ({ className, ...props }: Props) => (
-    <h6 className={cn("mt-8 scroll-m-20 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500", className)} {...props} />
+    <h6 className={cn("mt-6 scroll-m-20 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500", className)} {...props} />
   ),
   a: ({ className, ...props }: Props) => (
     <a className={cn("font-medium text-ink underline decoration-editorial-red/45 decoration-2 underline-offset-4 transition-colors hover:text-editorial-red hover:decoration-editorial-red", className)} {...props} />
@@ -67,10 +67,10 @@ export const components = {
     <li className={cn("break-words pl-2 leading-[1.7]", className)} {...props} />
   ),
   blockquote: ({ className, ...props }: Props) => (
-    <blockquote className={cn("mdx-blockquote relative my-10 border-l-2 border-editorial-red pl-7 pr-2 font-serif text-[1.35rem] italic leading-[1.55] text-neutral-700", className)} {...props} />
+    <blockquote className={cn("mdx-blockquote relative my-6 border-l-2 border-editorial-red pl-7 pr-2 font-serif text-[1.35rem] italic leading-[1.55] text-neutral-700", className)} {...props} />
   ),
   img: ({ className, alt, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    <figure className="my-10">
+    <figure className="my-6">
       <img className={cn("w-full rounded-sm", className)} alt={alt} {...props} />
       {alt ? (
         <figcaption className="mt-3 text-center font-sans text-sm leading-relaxed text-neutral-600">
@@ -81,7 +81,7 @@ export const components = {
   ),
   hr: ({ ...props }) => (
     <hr
-      className="mdx-hr my-14 h-0 border-0 text-center"
+      className="mdx-hr my-9 h-0 border-0 text-center"
       {...props}
     />
   ),
