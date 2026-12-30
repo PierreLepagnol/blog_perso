@@ -12,8 +12,7 @@ L'idée est que lorsqu'on investit du temps à entrainer un modèle (création d
 En cherchant dans la litterature scientifique, un article appelé **Cross-LoRA: A Data-Free LoRA Transfer Framework across Heterogeneous LLMs** août 2025 de chercheurs Chinois c'est posé la même question:
 "Can we transfer LoRA adapters trained on one base model to another, without requiring any training data or additional fine-tuning ?"
 
-Dans cette article nous allons essayé de reproduire l'article *Cross-LoRA* à la lecture du papier.
-Armé d'agents de code , 
+Dans cette article nous allons essayé de comprendre et reproduire l'article *Cross-LoRA* pour y tester de nouveaux modèles.
 
 **TL;DR** - Cross-LoRA prend un adaptateur LoRA $(\As, \Bs)$ entraîné sur un modèle source, fait une SVD tronquée des poids des deux modèles, aligne les bases par moindres carrés, puis projette $\As$ et $\Bs$ côté droit et côté gauche pour obtenir un adaptateur $(\At, \Bt)$ directement attachable au modèle cible. 
 Aucune donnée et aucun gradient n'est requis, seulement quelques minutes GPU par couple de modèles.
