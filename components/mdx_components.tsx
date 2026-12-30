@@ -19,10 +19,10 @@ export const components = {
     <h1 className={cn("mt-3 scroll-m-20 text-balance text-4xl font-extrabold tracking-tight", className)} {...props} />
   ),
   h2: ({ className, ...props }: Props) => (
-    <h2 className={cn("mt-14 scroll-m-20 text-balance border-b border-neutral-200 pb-3 text-3xl font-bold tracking-tight first:mt-0", className)} {...props} />
+    <h2 className={cn("mt-14 scroll-m-20 text-balance border-b border-neutral-200 pb-3 text-2xl sm:text-3xl font-bold tracking-tight first:mt-0", className)} {...props} />
   ),
   h3: ({ className, ...props }: Props) => (
-    <h3 className={cn("mt-10 scroll-m-20 text-balance text-2xl font-semibold tracking-tight", className)} {...props} />
+    <h3 className={cn("mt-10 scroll-m-20 text-balance text-xl sm:text-2xl font-semibold tracking-tight", className)} {...props} />
   ),
   h4: ({ className, ...props }: Props) => (
     <h4 className={cn("mt-8 scroll-m-20 text-xl font-semibold tracking-tight", className)} {...props} />
@@ -48,7 +48,7 @@ export const components = {
     return (
       <p
         className={cn(
-          "text-pretty break-words text-[1.06rem] leading-8 text-neutral-700 not-first:mt-6",
+          "text-pretty break-words leading-[1.7] text-neutral-800 not-first:mt-5",
           className,
         )}
         {...props}
@@ -58,13 +58,13 @@ export const components = {
     );
   },
   ul: ({ className, ...props }: Props) => (
-    <ul className={cn("my-5 ml-6 list-disc marker:text-editorial-red text-neutral-700 [&>li+li]:mt-1", className)} {...props} />
+    <ul className={cn("my-5 ml-6 list-disc marker:text-editorial-red text-neutral-800 [&>li+li]:mt-2", className)} {...props} />
   ),
   ol: ({ className, ...props }: Props) => (
-    <ol className={cn("my-5 ml-6 list-decimal marker:font-sans marker:text-sm marker:font-semibold marker:text-editorial-red text-neutral-700 [&>li+li]:mt-1", className)} {...props} />
+    <ol className={cn("my-5 ml-6 list-decimal marker:font-sans marker:text-sm marker:font-semibold marker:text-editorial-red text-neutral-800 [&>li+li]:mt-2", className)} {...props} />
   ),
   li: ({ className, ...props }: Props) => (
-    <li className={cn("break-words pl-2 text-[1.06rem] leading-7", className)} {...props} />
+    <li className={cn("break-words pl-2 leading-[1.7]", className)} {...props} />
   ),
   blockquote: ({ className, ...props }: Props) => (
     <blockquote className={cn("mdx-blockquote relative my-10 border-l-2 border-editorial-red pl-7 pr-2 font-serif text-[1.35rem] italic leading-[1.55] text-neutral-700", className)} {...props} />
@@ -73,7 +73,7 @@ export const components = {
     <figure className="my-10">
       <img className={cn("w-full rounded-sm", className)} alt={alt} {...props} />
       {alt ? (
-        <figcaption className="mt-3 text-center font-sans text-xs uppercase tracking-[0.16em] text-neutral-500">
+        <figcaption className="mt-3 text-center font-sans text-sm leading-relaxed text-neutral-600">
           {alt}
         </figcaption>
       ) : null}

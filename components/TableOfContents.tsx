@@ -71,7 +71,7 @@ export function TableOfContents({ items }: { items: TocEntry[] }) {
 
   return (
     <nav data-toc aria-label="Table of contents" className="font-sans">
-      <p className="mb-4 font-sans text-[0.62rem] font-bold uppercase tracking-[0.24em] text-editorial-red">
+      <p className="mb-4 hidden text-sm font-bold lg:block text-editorial-red">
         Au sommaire
       </p>
       <ol className="border-l-2 border-editorial-red pl-5">
@@ -90,7 +90,7 @@ export function TableOfContents({ items }: { items: TocEntry[] }) {
                 </span>
                 <a
                   href={`#${it.id}`}
-                  className="text-[0.72rem] uppercase tracking-[0.14em] transition-colors hover:text-editorial-red text-neutral-700 aria-[current=location]:text-editorial-red"
+                  className="text-sm font-medium transition-colors hover:text-editorial-red text-neutral-700 aria-[current=location]:text-editorial-red"
                 >
                   {it.text}
                 </a>
@@ -101,7 +101,7 @@ export function TableOfContents({ items }: { items: TocEntry[] }) {
             <li key={it.id} className="pl-[1.7rem]">
               <a
                 href={`#${it.id}`}
-                className="relative block py-1 pl-4 text-[0.64rem] uppercase tracking-[0.16em] transition-colors hover:text-editorial-red before:absolute before:left-0 before:top-[0.7rem] before:h-px before:w-2 before:bg-neutral-400 text-neutral-500 aria-[current=location]:text-editorial-red"
+                className="relative block py-1 pl-4 text-sm transition-colors hover:text-editorial-red before:absolute before:left-0 before:top-[0.85rem] before:h-px before:w-2 before:bg-neutral-400 text-neutral-600 aria-[current=location]:text-editorial-red"
               >
                 {it.text}
               </a>

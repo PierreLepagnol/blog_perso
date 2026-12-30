@@ -51,13 +51,13 @@ function Page() {
   return (
     <div
       ref={container}
-      className="mx-auto w-full min-w-0 max-w-[1280px] px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14"
+      className="mx-auto w-full min-w-0 max-w-[46rem] lg:grid lg:max-w-[67rem] lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16"
     >
-      <article className="min-w-0 lg:max-w-[860px] lg:justify-self-end">
+      <article className="mx-auto w-full min-w-0 max-w-[46rem] lg:only:col-span-2">
         <Button
           asChild
           variant="ghost"
-          className="mb-8 font-sans text-xs uppercase tracking-[0.18em] text-muted-foreground"
+          className="mb-5 font-sans text-sm text-muted-foreground"
         >
           <Link to="/posts" className="no-underline hover:no-underline">
             <ArrowLeftIcon data-icon="inline-start" />
@@ -65,9 +65,9 @@ function Page() {
           </Link>
         </Button>
 
-        <header className="mb-12 pb-8">
+        <header className="pb-6">
           {post.draft && <strong>Draft preview</strong>}
-          <h1 className="mb-5 text-balance font-serif text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
+          <h1 className="mb-5 text-balance font-serif text-4xl font-extrabold leading-[1.16] break-words tracking-tight sm:text-5xl">
             {post.title}
           </h1>
 
@@ -75,7 +75,7 @@ function Page() {
             {post.excerpt}
           </p>
 
-          <div className="flex flex-wrap items-center gap-2 font-sans text-xs uppercase tracking-[0.14em] text-neutral-500">
+          <div className="flex flex-wrap items-center gap-2 font-sans text-sm text-neutral-600">
             <time dateTime={post.date}>
               {format(parseISO(post.date), "LLLL d, yyyy")}
             </time>
@@ -83,14 +83,13 @@ function Page() {
             <span>{post.readTime} min read</span>
           </div>
         </header>
-        <Separator className="-mt-12 mb-12" />
+        <Separator className="mb-8" />
 
         {toc.length > 0 ? (
           <details
-            className="mb-10 rounded-sm border-l-2 border-editorial-red pl-4 lg:hidden"
-            open
+            className="mb-7 lg:hidden"
           >
-            <summary className="cursor-pointer font-sans text-[0.62rem] font-bold uppercase tracking-[0.24em] text-editorial-red">
+            <summary className="cursor-pointer font-sans text-sm font-semibold text-editorial-red">
               Au sommaire
             </summary>
             <div className="mt-4">
